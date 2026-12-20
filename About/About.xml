@@ -3,21 +3,34 @@
   <name>Null Fix</name>
   <packageId>Lilly.NullFix</packageId>
   <author>Lilly</author>
-  <supportedVersions>
-    <li>1.7</li>
-  </supportedVersions>
+  <url>https://github.com/RimWorldLilly/Null-Fix</url>
+  <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
-    <li>
-      <packageId>brrainz.harmony</packageId>
-      <displayName>Harmony</displayName>
-      <steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl>
-    </li>
+    <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
   </modDependencies>
-  <loadAfter>
-    <li>brrainz.harmony</li>
-  </loadAfter>
-  <description>Gravship.AddThing에 유효하지 않은 Thing이 전달되면 해당 호출을 건너뛰는 RimWorld 1.7용 Harmony 패치입니다.
+  <loadAfter><li>brrainz.harmony</li></loadAfter>
+  <description>RimWorld 1.7에서 확인된 두 가지 null 처리 경로를 보완하는 Harmony 패치 모음입니다. 중력 부양선의 물건 수집 과정과 타입 비교 유틸리티에서 유효하지 않은 참조가 전달될 때 예외가 발생하지 않도록 가드를 추가합니다.
 
-AddThing에서 Pawn이 든 물건을 떨어뜨리는 과정 중 TryDropCarriedThing이 성공을 반환하면서 결과는 null인 경우, 해당 드롭을 실패로 처리하여 null 역참조를 막습니다. 이 가드는 Gravship.AddThing 실행 중에만 적용됩니다.</description>
-  <modVersion>1.0.9</modVersion>
+[포함된 패치]
+• Gravship.AddThing 입력 검사: Thing 인수가 null이거나 Thing.def가 null인 경우 해당 호출을 실행하지 않습니다. Pawn이 전달된 경우 carryTracker가 null인지도 확인합니다.
+• 중력선 운반 드롭 결과 검사: Gravship.AddThing 실행 중 Pawn_CarryTracker.TryDropCarriedThing이 성공(true)을 반환했지만 출력 Thing은 null인 비정상 결과라면 성공을 false로 바꿉니다. 이 제한은 Gravship.AddThing 처리 중에만 적용되며 일반적인 운반/드롭 호출 전체를 변경하지 않습니다.
+• 타입 비교 null 가드: GenTypes.SameOrSubclassOf의 두 Type 인수 중 하나라도 null이면 하위 타입 관계가 성립하지 않는 것으로 false를 반환합니다. null 인수 때문에 발생하는 NullReferenceException을 방지합니다.
+
+[적용 범위 및 주의]
+• 이 모드는 위의 두 메서드 경로만 대상으로 하는 방어 패치입니다. 모든 NullReferenceException을 포괄적으로 해결하거나 예외를 전역적으로 숨기지 않습니다.
+• 잘못된 Thing을 무조건 생성하거나 버리는 대신, 유효하지 않은 입력은 Gravship.AddThing 단계에서 건너뜁니다.
+• Harmony가 필요합니다.
+
+English
+A small collection of defensive Harmony patches for RimWorld 1.7.
+
+The mod guards two code paths:
+• **Gravship.AddThing:** skips calls with a null Thing, a Thing with a null Def, or a Pawn without a carry tracker.
+• **Carry-drop result inside Gravship.AddThing:** if TryDropCarriedThing reports success but returns a null Thing, the result is changed to failure. This check is scoped to calls made while Gravship.AddThing is active; it does not alter every carry/drop operation.
+• **GenTypes.SameOrSubclassOf:** returns false when either Type argument is null, preventing a null-reference exception during the type comparison.
+
+These are targeted safeguards, not a global NullReferenceException suppressor. Harmony is required.
+
+More details &amp; source code: https://github.com/RimWorldLilly/Null-Fix#readme</description>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.10</modVersion>
 </ModMetaData>
