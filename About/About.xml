@@ -16,6 +16,8 @@
   <loadAfter>
     <li>brrainz.harmony</li>
   </loadAfter>
-  <description></description>
-  <modVersion>1.0.0</modVersion>
+  <description>Gravship.AddThing에 유효하지 않은 Thing이 전달되면 해당 호출을 건너뛰는 RimWorld 1.7용 Harmony 패치입니다.
+
+AddThing에서 Pawn이 든 물건을 떨어뜨리는 과정 중 TryDropCarriedThing이 성공을 반환하면서 결과는 null인 경우, 해당 드롭을 실패로 처리하여 null 역참조를 막습니다. 이 가드는 Gravship.AddThing 실행 중에만 적용됩니다.</description>
+  <modVersion>1.0.9</modVersion>
 </ModMetaData>
