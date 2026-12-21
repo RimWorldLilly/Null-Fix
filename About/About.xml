@@ -4,6 +4,7 @@
   <packageId>Lilly.NullFix</packageId>
   <author>Lilly</author>
   <url>https://github.com/RimWorldLilly/Null-Fix</url>
+  <modIconPath>Lilly_64</modIconPath>
   <supportedVersions><li>1.7</li></supportedVersions>
   <modDependencies>
     <li><packageId>brrainz.harmony</packageId><displayName>Harmony</displayName><steamWorkshopUrl>steam://url/CommunityFilePage/2009463077</steamWorkshopUrl></li>
@@ -32,5 +33,5 @@ The mod guards two code paths:
 These are targeted safeguards, not a global NullReferenceException suppressor. Harmony is required.
 
 More details &amp; source code: https://github.com/RimWorldLilly/Null-Fix#readme</description>
-  <modVersion IgnoreIfNoMatchingField="True">1.0.10</modVersion>
+  <modVersion IgnoreIfNoMatchingField="True">1.0.11</modVersion>
 </ModMetaData>

@@ -1,3 +1,6 @@
+v1.0.11
+- Update
+
 v1.0.10
 - [문서] About.xml에 Gravship.AddThing 및 GenTypes.SameOrSubclassOf의 두 null 방지 패치를 모두 명시하고 적용 범위를 한국어/영어로 상세화
 
